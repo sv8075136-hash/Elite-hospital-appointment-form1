@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ऑनलाइन अपॉइंटमेंट - एलीट मल्टीस्पेशलिटी हॉस्पिटल</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 24px 20px;
+        }
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .form-group {
+            padding: 20px 24px 0 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #007bff;
+        }
+        .btn-submit {
+            margin: 24px;
+            width: calc(100% - 48px);
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #1ebc57;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏥 एलीट मल्टीस्पेशलिटी हॉस्पिटल</h1>
+        <p>शिरोली, कोल्हापुर | ऑनलाइन अपॉइंटमेंट बुकिंग</p>
+    </div>
+
+    <form id="appointmentForm">
+        <div class="form-group">
+            <label for="name">मरीज़ का पूरा नाम *</label>
+            <input type="text" id="name" placeholder="उदा. राहुल शर्मा" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">मोबाइल नंबर *</label>
+            <input type="tel" id="phone" placeholder="उदा. 9876543210" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">उम्र और लिंग *</label>
+            <input type="text" id="age" placeholder="उदा. 35 वर्ष, पुरुष" required>
+        </div>
+
+        <div class="form-group">
+            <label for="doctor">डॉक्टर का चयन करें *</label>
+            <select id="doctor" required>
+                <option value="">-- डॉक्टर चुनें --</option>
+                <option value="डॉ. विजय कुमार बर्गे (MD Medicine)">डॉ. विजय कुमार बर्गे (MD Medicine)</option>
+                <option value="डॉ. विक्रम सिंह नागरे (MS Orthopedic)">डॉ. विक्रम सिंह नागरे (MS Orthopedic)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="date">अपॉइंटमेंट की तारीख *</label>
+            <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="symptoms">मुख्य समस्या / लक्षण (ऐच्छिक)</label>
+            <textarea id="symptoms" rows="3" placeholder="उदा. बुखार, जोड़ों में दर्द आदि..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            📲 WhatsApp पर अपॉइंटमेंट भेजें
+        </button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // फ़ॉर्म डेटा प्राप्त करें
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const age = document.getElementById('age').value;
+        const doctor = document.getElementById('doctor').value;
+        const date = document.getElementById('date').value;
+        const symptoms = document.getElementById('symptoms').value || 'कोई जानकारी नहीं';
+
+        // WhatsApp संदेश का प्रारूप तैयार करें
+        const message = `🏥 *नया अपॉइंटमेंट अनुरोध - एलीट मल्टीस्पेशलिटी हॉस्पिटल*\n\n` +
+                        `👤 *मरीज़ का नाम:* ${name}\n` +
+                        `📞 *मोबाइल नंबर:* ${phone}\n` +
+                        `🎂 *उम्र/लिंग:* ${age}\n` +
+                        `👨‍⚕️ *डॉक्टर:* ${doctor}\n` +
+                        `📅 *तारीख:* ${date}\n` +
+                        `📝 *समस्या:* ${symptoms}`;
+
+        // हॉस्पिटल का WhatsApp नंबर
+        const hospitalWhatsApp = '917710052005';
+
+        // WhatsApp API URL तैयार करें
+        const whatsappUrl = `https://wa.me/${hospitalWhatsApp}?text=${encodeURIComponent(message)}`;
+
+        // नया टैब खोलकर WhatsApp पर भेजें
+        window.open(whatsappUrl, '_blank');
+    });
+</script>
+
+</body>
+</html>
